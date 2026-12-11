@@ -7,6 +7,8 @@ import Experience from "./components/experience";
 import Skills from "./components/skills";
 import Projects from "./components/projects";
 
+import { motion } from "motion/react";
+
 function App() {
   const [darkMode, setDarkMode] = useState<boolean>(false);
 
@@ -19,11 +21,21 @@ function App() {
       <Header darkMode={darkMode} setDarkMode={setDarkMode} />
 
       <div className="flex flex-col justify-center">
-        <Section id="Home" className={"pt-24 bg-background"}>
-          <div className="w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Home />
-          </div>
-        </Section>
+        <motion.section
+          initial={{ opacity: 0, x: 50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 0.8,
+            ease: "easeOut",
+          }}
+        >
+          <Section id="Home" className={"pt-24 bg-background"}>
+            <div className="w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+              <Home />
+            </div>
+          </Section>
+        </motion.section>
         <Section id="About" className={"bg-surface"}>
           <div className="w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <Experience />

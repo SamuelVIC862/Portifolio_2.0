@@ -6,6 +6,8 @@ import "swiper/css/pagination";
 import Calendar from "../icons/calendar";
 import SquareStyle from "../ui/square-style";
 import RandomLines from "../icons/randonlines";
+import { RevealItem } from "../ui/reveal";
+import { useMediaQuery } from "../utils/use-media-query";
 
 const experiences = [
   {
@@ -27,16 +29,34 @@ const experiences = [
 ];
 
 function Experience() {
+  // Centro → laterais: foto e carrossel partem de perto do centro e vão
+  // para as suas posições (esquerda e direita). Quando as colunas ficam
+  // empilhadas (< md), o movimento passa a ser vertical e mais curto.
+  const isRow = useMediaQuery("(min-width: 768px)");
+  const isWide = useMediaQuery("(min-width: 1024px)");
+  const shift = isWide ? 110 : 80;
+  const trigger = isRow ? "group" : "self";
+
   return (
     <>
       <div className="w-full justify-center flex">
-        <p className="z-10 mt-12 mb-12 w-fit bg-linear-to-l from-orange-500/15 to-transparent p-1 text-2xl font-extrabold text-primary sm:mt-16 sm:text-3xl md:mb-0 md:ml-20 md:mt-24">
+        <RevealItem
+          as="p"
+          className="z-10 mt-12 mb-12 w-fit bg-linear-to-l from-orange-500/15 to-transparent p-1 text-2xl font-extrabold text-primary sm:mt-16 sm:text-3xl md:mb-0 md:ml-20 md:mt-24"
+          scale={0.92}
+        >
           Experiência
-        </p>
+        </RevealItem>
       </div>
 
       <div className="mb-12 flex min-w-0 flex-col gap-8 text-primary sm:mb-30.5 lg:mb-24 md:flex-row lg:items-center lg:gap-24">
-        <div className="relative flex shrink-0 items-center justify-center gap-4">
+        <RevealItem
+          className="relative flex shrink-0 items-center justify-center gap-4"
+          x={isRow ? shift : 0}
+          y={isRow ? 0 : 28}
+          delay={isRow ? 0.1 : 0}
+          trigger={trigger}
+        >
           <div className="relative">
             <div className="absolute -right-20 top-[-20%] h-180 w-60 border-b-8 border-orange-500 bg-background"></div>
             <RandomLines
@@ -55,8 +75,14 @@ function Experience() {
               </div>
             </div>
           </div>
-        </div>
-        <div className="flex w-full min-w-0 flex-1 items-center gap-6">
+        </RevealItem>
+        <RevealItem
+          className="flex w-full min-w-0 flex-1 items-center gap-6"
+          x={isRow ? -shift : 0}
+          y={isRow ? 0 : -28}
+          delay={isRow ? 0.1 : 0}
+          trigger={trigger}
+        >
           <Swiper
             modules={[Pagination]}
             slidesPerView="auto"
@@ -92,7 +118,7 @@ function Experience() {
               </SwiperSlide>
             ))}
           </Swiper>
-        </div>
+        </RevealItem>
       </div>
     </>
   );

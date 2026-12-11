@@ -6,18 +6,36 @@ import GitHub from "../icons/github";
 import Linkedin from "../icons/linkedin";
 import Arrow from "../icons/arrow";
 import SquareStyle from "../ui/square-style";
+import { RevealItem } from "../ui/reveal";
+import { useMediaQuery } from "../utils/use-media-query";
 
 function Home() {
+  // Laterais → centro: a coluna de texto entra pela esquerda e a coluna da
+  // foto/redes entra pela direita, se encontrando na composição final.
+  // No mobile (colunas empilhadas) o deslocamento é menor e cada bloco anima
+  // quando ele próprio aparece na tela.
+  const isRow = useMediaQuery("(min-width: 768px)");
+  const distance = isRow ? 120 : 36;
+  const trigger = isRow ? "group" : "self";
+
   return (
     <div className="flex flex-col py-8 text-primary sm:py-10">
-      <div className="w-full text-center text-xl font-bold sm:text-2xl">
-        <p>Bem-vindo ao meu portfólio</p>
+      <RevealItem
+        className="w-full text-center text-xl font-bold sm:text-2xl"
+        scale={0.96}
+      >
+        <p className="text-3xl">Bem-vindo ao meu portfólio</p>
         <p className="text-2xl font-bold sm:text-3xl md:hidden block">
           Samuel Victor Toscano Araujo
         </p>
-      </div>
+      </RevealItem>
       <div className="my-8 flex min-w-0 flex-col-reverse gap-8 md:my-10 md:flex-row md:items-center lg:gap-10">
-        <div className="relative flex min-w-0 w-full flex-col gap-6 px-2 sm:px-6 lg:px-9">
+        <RevealItem
+          className="relative flex min-w-0 w-full flex-col gap-6 px-2 sm:px-6 lg:px-9"
+          x={-distance}
+          delay={isRow ? 0.1 : 0}
+          trigger={trigger}
+        >
           <div className="flex min-w-0 flex-col gap-4 px-2 sm:px-6 lg:px-11">
             <p className="text-2xl font-bold sm:text-3xl md:block hidden">
               Samuel Victor Toscano Araujo
@@ -49,8 +67,13 @@ function Home() {
             </Button>
             <p>Veja mais</p>
           </div>
-        </div>
-        <div className="relative flex w-full shrink-0 flex-row-reverse items-center justify-center gap-4 p-2 md:w-auto md:p-4 md:flex-row">
+        </RevealItem>
+        <RevealItem
+          className="relative flex w-full shrink-0 flex-row-reverse items-center justify-center gap-4 p-2 md:w-auto md:p-4 md:flex-row"
+          x={distance}
+          delay={isRow ? 0.2 : 0}
+          trigger={trigger}
+        >
           <RandomLines
             size={85}
             className="absolute z-0 md:hidden bottom-5 right-20 -rotate-5"
@@ -84,7 +107,7 @@ function Home() {
               <Linkedin size={24} />
             </Button>
           </div>
-        </div>
+        </RevealItem>
       </div>
     </div>
   );

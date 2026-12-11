@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
 @import "tailwindcss";
 
 .experience-swiper {
@@ -84,10 +85,11 @@
   --color-footer: #0A0A0A;
 
   /* Tipografia */
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "League Spartan", sans-serif;
 }
 
 :root {
+  --font-family: "League Spartan", sans-serif;
   --textContrast: #DEDEDE;
   --bgContrastHover: #000000;
   --bgContrast: #666666;
